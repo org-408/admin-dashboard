@@ -1,9 +1,29 @@
-import React from 'react';
-import { render, screen } from '@testing-library/react';
-import App from './App';
+import { render, screen } from "@testing-library/react";
+import userEvent from "@testing-library/user-event";
+import App from "./App";
 
-test('renders learn react link', () => {
+// jsdom には ResizeObserver が無く、recharts のグラフが描けないため補う
+beforeAll(() => {
+  window.ResizeObserver = class {
+    observe() {}
+    unobserve() {}
+    disconnect() {}
+  };
+});
+
+test("最初にダッシュボードを開く", () => {
   render(<App />);
-  const linkElement = screen.getByText(/learn react/i);
-  expect(linkElement).toBeInTheDocument();
+  expect(screen.getByRole("button", { name: "Dashboard" })).toBeInTheDocument();
+  expect(screen.getByText("Admin User")).toBeInTheDocument();
+});
+
+test.each([
+  ["Users", /user management/i],
+  ["Products", /product inventory/i],
+  ["Orders", /order management/i],
+  ["Analytics", /analytics dashboard/i],
+])("メニューから %s の画面を開ける", (menu, heading) => {
+  render(<App />);
+  userEvent.click(screen.getByRole("button", { name: menu }));
+  expect(screen.getByRole("heading", { level: 2, name: heading })).toBeInTheDocument();
 });
