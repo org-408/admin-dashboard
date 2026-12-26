@@ -41,7 +41,7 @@ const Sidebar: React.FC<SidebarProps> = ({
         )}
         <button
           onClick={toggleSidebar}
-          className="p-2 rounded-md hover:bg-gray-200 dark:hover:bg-gray-700 focus:outline-none"
+          className="p-2 rounded-md hover:bg-gray-200 dark:hover:bg-gray-700 focus:outline-hidden"
         >
           {isOpen ? (
             <X size={20} className="text-gray-500 dark:text-gray-400" />

@@ -8,12 +8,12 @@ const Header: React.FC<HeaderProps> = ({
   setDarkMode,
 }) => {
   return (
-    <header className="bg-white dark:bg-gray-800 shadow-sm z-10 sticky top-0">
+    <header className="bg-white dark:bg-gray-800 shadow-xs z-10 sticky top-0">
       <div className="flex items-center justify-between p-4">
         <div className="flex items-center bg-gray-100 dark:bg-gray-700 rounded-md px-3 py-2 w-64">
           <Search size={20} className="text-gray-500 dark:text-gray-400" />
           <input
-            className="ml-2 bg-transparent outline-none text-gray-700 dark:text-white placeholder-gray-500 dark:placeholder-gray-400 w-full"
+            className="ml-2 bg-transparent outline-hidden text-gray-700 dark:text-white placeholder-gray-500 dark:placeholder-gray-400 w-full"
             type="text"
             placeholder="Search..."
           />
