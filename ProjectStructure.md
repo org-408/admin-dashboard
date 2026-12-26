@@ -3,7 +3,6 @@
 ```
 admin-dashboard/
 ├── public/                   # Static files
-│   ├── index.html           # HTML entry point
 │   └── favicon.ico          # Site favicon
 ├── src/                      # Source code
 │   ├── App.tsx              # Main application component
@@ -45,7 +44,9 @@ admin-dashboard/
 ├── tailwind.config.js       # Tailwind CSS configuration
 ├── postcss.config.js        # PostCSS configuration
 ├── tsconfig.json            # TypeScript configuration
+├── index.html               # HTML entry point
 ├── package.json             # Project dependencies and scripts
+├── vite.config.mts          # Vite / Vitest configuration
 ├── README.md                # Project documentation
 ├── LICENSE.md               # MIT license
 ├── CONTRIBUTING.md          # Contributing guidelines
