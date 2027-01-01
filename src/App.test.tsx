@@ -22,8 +22,8 @@ test.each([
   ["Products", /product inventory/i],
   ["Orders", /order management/i],
   ["Analytics", /analytics dashboard/i],
-])("メニューから %s の画面を開ける", (menu, heading) => {
+])("メニューから %s の画面を開ける", async (menu, heading) => {
   render(<App />);
-  userEvent.click(screen.getByRole("button", { name: menu }));
+  await userEvent.click(screen.getByRole("button", { name: menu }));
   expect(screen.getByRole("heading", { level: 2, name: heading })).toBeInTheDocument();
 });
